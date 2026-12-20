@@ -17,6 +17,7 @@
 html { color-scheme: light; }
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--paper);
   color: var(--ink);
   font: 400 1rem/1.5 var(--font);
@@ -27,12 +28,14 @@ body {
 h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-weight: 700; }
 .tagline { margin: .6rem 0 0; max-width: 48ch; color: var(--muted); }
 
-main { max-width: 62rem; margin: 0 auto; display: grid; gap: 1.5rem; }
+main { max-width: 62rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 
 h2 { margin: 0 0 .5rem; font-size: 1.35rem; letter-spacing: -0.01em; }
 .hint { margin: 0 0 1rem; color: var(--muted); max-width: 62ch; }
 
 .panel {
+  min-width: 0;
+  max-width: 100%;
   background: var(--card);
   border: var(--line);
   box-shadow: var(--shadow);
@@ -130,7 +133,7 @@ input[type="text"] {
 .sw-exp { background: repeating-linear-gradient(135deg, var(--expected) 0 3px, #fff 3px 6px); border-color: var(--expected); }
 .sw-act { background: linear-gradient(90deg, var(--bad), var(--warn), var(--good)); }
 
-.bars-scroll { overflow-x: auto; border: 2px solid var(--ink); background: #f8fafc; padding: .75rem .75rem .5rem; }
+.bars-scroll { max-width: 100%; overflow-x: auto; border: 2px solid var(--ink); background: #f8fafc; padding: .75rem .75rem .5rem; }
 .bars {
   --h: 170px;
   display: flex;
