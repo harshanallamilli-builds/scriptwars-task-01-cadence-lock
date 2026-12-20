@@ -2,15 +2,15 @@
 
 Unlock with *how* you type, not just *what* you type. Pure Vanilla HTML, CSS and JavaScript. No frameworks, no libraries.
 
-**Live demo:** <PASTE YOUR DEPLOYED URL HERE>
-**Repo:** <PASTE YOUR REPO URL HERE>
+**Live demo:** https://scriptwars-task-01-cadence-lock.vercel.app/
+**Repo:** https://github.com/harshanallamilli-builds/scriptwars-task-01-cadence-lock
 
 ## Screenshots / recording
 
-<!-- Add after deploying: -->
-<!-- ![Enrollment](screenshots/enroll.png) -->
-<!-- ![Unlocked](screenshots/unlocked.png) -->
-<!-- ![Denied](screenshots/denied.png) -->
+
+![Enrollment](screenshots/enroll.png)
+![Unlocked](screenshots/unlocked.png)
+![Denied](screenshots/denied.png) 
 
 ## Features
 
@@ -51,7 +51,7 @@ Unlock with *how* you type, not just *what* you type. Pure Vanilla HTML, CSS and
 
 `createTracker()` in `script.js` splits the work between two listeners so the `stamps` array always has exactly one entry per character in `input.value`:
 
-- The **`keydown`** listener only *remembers* a time (`pendingTs = performance.now()`), and only for real character keys (`event.key.length === 1` with no Ctrl/Meta/Alt). Repeated keydowns (`event.repeat`) are `preventDefault()`ed and ignored.
+- The **`keydown`** listener only *remembers* a time (`pendingTs = performance.now()`), and only for real character keys (`event.key.length === 1` with no Ctrl/Meta/Alt). Repeated keydowns (`event.repeat`) for character keys are `preventDefault()`ed and ignored. Held-down Backspace is allowed so you can delete quickly; the `input` handler pops one stamp per deleted character.
 - The **`input`** listener is the one place that changes `stamps`. If the text got shorter it pops stamps until `stamps.length === value.length`; if it got longer it pushes `pendingTs`.
 
 Walkthrough: 5 letters gives 5 stamps. Backspace twice: each fires `input` with a shorter value, so 2 stamps are popped (3 left, matching 3 characters). Holding Shift fires keydown with `event.key === "Shift"` (length 5), which is ignored. Then the capital letter's keydown has `event.key === "A"`, so it is stamped once and pushed in the `input` handler. The 4th stamp is the capital letter, and gaps stay correct. If a user edits mid-word or replaces a selection, the `isAppendOrTrim` check fails, the stamps reset, and the attempt restarts instead of being corrupted.

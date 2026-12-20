@@ -122,14 +122,16 @@ function createTracker(input, onChange) {
   }
 
   input.addEventListener('keydown', (event) => {
-    // Held-down keys fire repeated keydowns; they are not new keystrokes.
-    if (event.repeat) {
-      event.preventDefault();
-      return;
-    }
-    // Backspace: the text shrinks, and the input handler truncates stamps.
+    // Backspace (even held down): let the browser delete; the input handler
+    // pops one stamp per deleted character, so timing stays in sync.
     if (event.key === 'Backspace') {
       pendingTs = null;
+      return;
+    }
+    // Any other held-down key fires repeated keydowns; they are not new
+    // keystrokes, so ignore them.
+    if (event.repeat) {
+      event.preventDefault();
       return;
     }
     // Only keys that produce one character count. "Shift", "Control", arrows
